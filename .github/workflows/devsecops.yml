@@ -10,7 +10,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Installer Trivy
-        uses: aquasecurity/setup-trivy@v0.2.2
+        uses: aquasecurity/setup-trivy@v0.3.1
 
       - name: Contrôle des dépendances (requirements.txt)
         run: |
@@ -29,9 +29,11 @@ jobs:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
 
+      - name: Installer Trivy
+        uses: aquasecurity/setup-trivy@v0.3.1
+
       - name: Contrôle statique du Dockerfile
-        uses: aquasecurity/setup-trivy@v0.2.2
-      - run: |
+        run: |
           trivy config \
             --severity HIGH,CRITICAL \
             --exit-code 1 \
